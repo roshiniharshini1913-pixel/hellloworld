@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom right, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-top: 50px;
+      animation: glow 2s infinite alternate;
+      display: none;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff6ec7, 0 0 20px #ff6ec7; }
+      to { text-shadow: 0 0 20px #ff4d4d, 0 0 40px #ff4d4d; }
+    }
+
+    /* Typewriter effect */
+    #message {
+      font-size: 1.5rem;
+      margin: 20px auto;
+      width: 80%;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid white;
+      display: none;
+    }
+
+    .typing {
+      animation: typing 8s steps(50, end), blink 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 80%; }
+    }
+
+    @keyframes blink {
+      from, to { border-color: transparent; }
+      50% { border-color: white; }
+    }
+
+    /* Balloon styling */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 80px;
+      height: 100px;
+      border-radius: 50%;
+      animation: floatUp 8s linear infinite;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 60px;
+      background: #fff;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(10deg); opacity: 0; }
+    }
+
+    /* Button */
+    button {
+      margin-top: 200px;
+      padding: 15px 30px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 25px;
+      background: #ff4d4d;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      background: #ff1a75;
+      transform: scale(1.05);
+    }
+
+    #extraMsg {
+      display: none;
+      font-size: 1.6rem;
+      margin-top: 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <button onclick="startSurprise()">Click for a Surprise 🎁</button>
+
+  <h1 id="title">🎉 Happy Birthday, Keerthivasan! 🎂</h1>
+  <div id="message">May your life be filled with love, laughter, and endless happiness 💖</div>
+  <p id="wish" style="display:none;">Wishing you the most wonderful year ahead! 🌟</p>
+  <div id="extraMsg"> Surprise: You are truly amazing, keep shining always ✨</div>
+
+  <script>
+    let balloonInterval;
+
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+
+      const colors = ["#ff4d4d", "#ff9933", "#66ff66", "#66b3ff", "#ff66cc", "#ffff66"];
+      balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+      balloon.style.left = Math.random() * window.innerWidth + "px";
+      balloon.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+      document.body.appendChild(balloon);
+
+      setTimeout(() => {
+        balloon.remove();
+      }, 10000);
+    }
+
+    function startSurprise() {
+      document.querySelector("button").style.display = "none"; // hide button
+
+      document.getElementById("title").style.display = "block";
+
+      setTimeout(() => {
+        const msg = document.getElementById("message");
+        msg.style.display = "block";
+        msg.classList.add("typing");
+      }, 1500);
+
+      setTimeout(() => {
+        document.getElementById("wish").style.display = "block";
+      }, 6000);
+
+      setTimeout(() => {
+        document.getElementById("extraMsg").style.display = "block";
+      }, 9000);
+
+      // balloons start after click
+      balloonInterval = setInterval(createBalloon, 400);
+    }
+  </script>
+</body>
+</html>
